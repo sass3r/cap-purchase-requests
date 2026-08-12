@@ -1,0 +1,55 @@
+{
+  "name": "purchase-requests",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "rafael": {
+            "password": "rafael",
+            "roles": [
+              "Requester"
+            ]
+          },
+          "carla": {
+            "password": "carla",
+            "roles": [
+              "Approver"
+            ]
+          },
+          "admin": {
+            "password": "admin",
+            "roles": [
+              "Requester",
+              "Approver",
+              "Admin"
+            ]
+          }
+        }
+      },
+      "messaging": {
+        "kind": "file-based-messaging"
+      },
+      "northbreeze": {
+        "kind": "odata",
+        "model": "srv/external/northbreeze",
+        "credentials": { "url": "https://odd.cfapps.eu10.hana.ondemand.com/northbreeze" }
+      }
+    }
+  }
+}

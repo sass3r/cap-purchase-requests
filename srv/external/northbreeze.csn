@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "creator": "cds-dk 10.0.7"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "northbreeze.Products": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "ProductID": {
+     "key": true,
+     "type": "cds.Integer",
+     "notNull": true
+    },
+    "ProductName": {
+     "type": "cds.String"
+    },
+    "QuantityPerUnit": {
+     "type": "cds.String"
+    },
+    "UnitPrice": {
+     "type": "cds.Decimal"
+    },
+    "Category_CategoryID": {
+     "type": "cds.Integer"
+    },
+    "Supplier_SupplierID": {
+     "type": "cds.Integer"
+    },
+    "UnitsInStock": {
+     "type": "cds.Integer"
+    },
+    "UnitsOnOrder": {
+     "type": "cds.Integer"
+    },
+    "ReorderLevel": {
+     "type": "cds.Integer"
+    },
+    "Discontinued": {
+     "type": "cds.Boolean"
+    },
+    "Category": {
+     "type": "cds.Association",
+     "target": "northbreeze.Categories",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "Category",
+        "CategoryID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "Category_CategoryID"
+       ]
+      }
+     ]
+    },
+    "Supplier": {
+     "type": "cds.Association",
+     "target": "northbreeze.Suppliers",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "Supplier",
+        "SupplierID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "Supplier_SupplierID"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "northbreeze.Categories": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CategoryID": {
+     "key": true,
+     "type": "cds.Integer",
+     "notNull": true
+    },
+    "CategoryName": {
+     "type": "cds.String"
+    },
+    "Description": {
+     "type": "cds.String"
+    },
+    "Products": {
+     "type": "cds.Association",
+     "target": "northbreeze.Products",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   },
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false
+  },
+  "northbreeze.Suppliers": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "SupplierID": {
+     "key": true,
+     "type": "cds.Integer",
+     "notNull": true
+    },
+    "CompanyName": {
+     "type": "cds.String"
+    },
+    "ContactName": {
+     "type": "cds.String"
+    },
+    "ContactTitle": {
+     "type": "cds.String"
+    },
+    "Address": {
+     "type": "cds.String"
+    },
+    "City": {
+     "type": "cds.String"
+    },
+    "Region": {
+     "type": "cds.String"
+    },
+    "PostalCode": {
+     "type": "cds.String"
+    },
+    "Country": {
+     "type": "cds.String"
+    },
+    "Phone": {
+     "type": "cds.String"
+    },
+    "Fax": {
+     "type": "cds.String"
+    },
+    "HomePage": {
+     "type": "cds.String"
+    },
+    "Products": {
+     "type": "cds.Association",
+     "target": "northbreeze.Products",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "northbreeze": {
+   "kind": "service",
+   "@cds.external": true
+  }
+ }
+}

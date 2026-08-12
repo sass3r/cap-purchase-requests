@@ -1,0 +1,5 @@
+code,name,descr
+DRAFT,Borrador,Solicitud en edicion
+SUBMITTED,Enviada,Pendiente de aprobacion
+APPROVED,Aprobada,Aprobada por el responsable
+REJECTED,Rechazada,Rechazada por el responsable

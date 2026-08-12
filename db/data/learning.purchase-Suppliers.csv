@@ -1,0 +1,5 @@
+ID;name;taxId;email;isActive
+a1000000-0000-4000-8000-000000000001;Distribuidora Andina S.R.L.;1023456789;ventas@andina.com.bo;true
+a1000000-0000-4000-8000-000000000002;Importadora TecnoSur;1098765432;contacto@tecnosur.com.bo;true
+a1000000-0000-4000-8000-000000000003;Papelera Central;1055512345;pedidos@papelera.com.bo;true
+a1000000-0000-4000-8000-000000000004;Servicios Eléctricos Vega;1077788899;info@sevega.com.bo;false
